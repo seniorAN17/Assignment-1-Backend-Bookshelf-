@@ -1,0 +1,10 @@
+{
+  "name": "bookshelf",
+  "version": "1.0.0",
+  "description": "BookShelf: a book catalog with reviews and a want-to-read list",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC"
+}
