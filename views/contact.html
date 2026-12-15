@@ -10,16 +10,27 @@
   <header>
     <h1>BookShelf</h1>
     <nav>
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/contact">Contact</a>
-  </nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
   </header>
   <main>
     <h2>Contact</h2>
-    <ul>
-      <li>Student 1: <a href="mailto:250486@astanait.edu.kz">250486@astanait.edu.kz</a> | <a href="https://github.com/seniorAN17/Assignment-1-Backend-Bookshelf-.git">GitHub</a></li>
-    </ul>
+    <p>Nuraly Askar: <a href="mailto:250486@astanait.edu.kz">250486@astanait.edu.kz</a> | <a href="https://github.com/your-username">GitHub</a></p>
+    <h3>Send me a message</h3>
+    <form action="/contact" method="POST">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5"></textarea>
+
+      <button type="submit">Send</button>
+    </form>
   </main>
   <footer>&copy; 2026 BookShelf</footer>
 </body>
