@@ -1,6 +1,6 @@
 {
   "name": "bookshelf",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "BookShelf: a book catalog with reviews and a want-to-read list (Express version)",
   "main": "app.js",
   "scripts": {
@@ -8,6 +8,8 @@
   },
   "license": "ISC",
   "dependencies": {
-    "express": "^4.21.2"
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
   }
 }
