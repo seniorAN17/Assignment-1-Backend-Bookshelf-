@@ -3,7 +3,7 @@ function search(req, res) {
   const q = req.query.q;
 
   // q is missing or empty -> 400
-  if (!q || !q.trim()) {
+  if (typeof q !== 'string' || !q.trim()) {
     res.status(400).send('400 Bad Request: query parameter q is required');
     return;
   }

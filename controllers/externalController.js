@@ -2,7 +2,9 @@
 // Optional query: /api/external?q=dune  (default search is "the lord of the rings")
 
 async function getExternal(req, res) {
-  const q = (req.query.q && req.query.q.trim()) || 'the lord of the rings';
+  // ?q=a&q=b gives an array, so we check that q is really text
+  const text = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  const q = text || 'the lord of the rings';
   const url = 'https://openlibrary.org/search.json?limit=5&fields=title,author_name,first_publish_year&q=' + encodeURIComponent(q);
 
   try {

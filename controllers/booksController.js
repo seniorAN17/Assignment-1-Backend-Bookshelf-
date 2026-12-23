@@ -17,6 +17,10 @@ function validateBook(body) {
   if (typeof title !== 'string' || typeof author !== 'string' || !title.trim() || !author.trim()) {
     return 'title and author must be non-empty text';
   }
+  // same limits as in schema.sql
+  if (title.trim().length > 200 || author.trim().length > 150) {
+    return 'title or author is too long';
+  }
   if (!Number.isInteger(year) || year < 0 || year > 2100) {
     return 'year must be a whole number';
   }
