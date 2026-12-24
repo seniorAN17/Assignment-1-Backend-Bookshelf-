@@ -31,6 +31,7 @@ function validateBook(body) {
 }
 
 // Same SELECT is used in several places: book + category name (JOIN)
+// This query connects books with categories by category_id, so I get the category name of each book.
 const selectBooks = `
   SELECT books.id, books.title, books.author, books.year,
          books.category_id, categories.name AS category_name
@@ -80,7 +81,7 @@ async function createBook(req, res) {
 
   try {
     const result = await pool.query(
-      'INSERT INTO books (title, author, year, category_id) VALUES ($1, $2, $3, $4) RETURNING id',
+      'INSERT INTO books (title, author, year, category_id) VALUES ($1, $2, $3, $4) RETURNING id', //This protects from SQL injection by using parameterized queries
       [title.trim(), author.trim(), year, category_id]
     );
     // Return the new book together with its category name
